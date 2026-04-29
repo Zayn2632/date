@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Our Date 💕</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Century Gothic;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      margin-top: 80px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	position: relative;
+  	z-index: 10;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ff6b81;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Our Date Plan 💖</h2>
+
+<p><b>Name:</b> [AMIR BABBYYYYYY]</p>
+<p><b>Date:</b> 3 May 2026</p>
+
+<hr>
+
+<p>🍔 Lunch together</p>
+<p>🎬 Watch movie</p>
+<p>🍦 Ice cream</p>
+<p>🌆 Sunset walk</p>
+
+<button onclick="confirmDate()">Confirm Attendance 💕</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.style.position = "absolute";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "0px";
+  heart.style.fontSize = "20px";
+	heart.style.zIndex = "1";
+  document.body.appendChild(heart);
+
+  let fall = setInterval(() => {
+    heart.style.top = heart.offsetTop + 5 + "px";
+    if (heart.offsetTop > window.innerHeight) {
+      clearInterval(fall);
+      heart.remove();
+    }
+  }, 50);
+}, 500);
+
+function confirmDate() {
+  document.getElementById("result").innerHTML = "YAYYY SEE YOU SOON 😭💖";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DATING ME!!</title>
+
+<style>
+  body {
+    text-align: center;
+    margin-top: 100px;
+    font-family: Century Gothic;
+
+    /* 🌈 Cute gradient background */
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+
+    /* bagi full screen cantik */
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    transform: scale(1.1);
+  }
+
+  #noBtn {
+    position: absolute;
+    background-color: #ff6b6b;
+    color: white;
+  }
+
+  button:first-of-type {
+    background-color: #ffb6c1;
+  }
+
+</head>
+</style>
+<body>
+
+<h2>Want go date with me?</h2>
+
+<button onclick="yes()">YES 💕</button>
+<button id="noBtn" onmouseover="moveButton()">NO 😢</button>
+
+<script>
+function yes() {
+  window.location.href = "date.html";
+}
+
+
+function moveButton() {
+  var x = Math.random() * window.innerWidth;
+  var y = Math.random() * window.innerHeight;
+
+  var btn = document.getElementById("noBtn");
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.innerHTML = "💖";
+  heart.style.position = "absolute";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = "0px";
+  heart.style.fontSize = "20px";
+
+  document.body.appendChild(heart);
+
+  let fall = setInterval(() => {
+    heart.style.top = heart.offsetTop + 5 + "px";
+    if (heart.offsetTop > window.innerHeight) {
+      clearInterval(fall);
+      heart.remove();
+    }
+  }, 50);
+}, 500);
+</script>
+
+</body>
+</html>
